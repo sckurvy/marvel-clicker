@@ -2,43 +2,75 @@
   --bg: #0d1117;
   --panel: #161b22;
   --text: #e6edf3;
-  --accent: #ff3d57;
+  --accent: #e62429; /* Marvel red */
   --good: #00d28e;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1a1f2b, #0d1117);
   color: var(--text);
   display: flex;
   justify-content: center;
+  min-height: 100vh;
 }
 
 #app {
-  width: 900px;
+  width: 1000px;
   max-width: 100%;
   padding: 1rem;
 }
 
 header {
   background: var(--panel);
-  padding: 1rem;
+  padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 10px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+header h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.stats {
+  font-size: 1.3rem;
+}
+.stats span {
+  margin-left: 1.5rem;
+  font-weight: bold;
+}
+
+#clicker {
+  text-align: center;
+  padding: 2rem;
 }
 
 #clickBtn {
-  font-size: 2rem;
-  padding: 2rem;
+  font-size: 3rem;
+  padding: 3rem;
   border-radius: 50%;
   border: none;
   cursor: pointer;
   background: var(--accent);
   color: white;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.6), inset 0 4px 10px rgba(255,255,255,0.15);
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+#clickBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.7), inset 0 4px 12px rgba(255,255,255,0.2);
+}
+
+#clickBtn:active {
+  transform: scale(0.95);
 }
 
 main {
@@ -51,25 +83,59 @@ main {
 #shop {
   background: var(--panel);
   padding: 1rem;
-  border-radius: 10px;
+  border-radius: 14px;
   max-height: 600px;
   overflow-y: auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+#shop h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: var(--good);
 }
 
 .upgrade {
   background: #222;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  border-radius: 6px;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-radius: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: transform 0.15s;
+}
+
+.upgrade:hover {
+  transform: scale(1.02);
+  background: #2a2a2a;
 }
 
 .upgrade button {
   background: var(--good);
   border: none;
-  border-radius: 6px;
-  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
   cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.upgrade button:hover {
+  background: #00f0a5;
+}
+
+/* Floating +1 effect */
+.floating-text {
+  position: absolute;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--good);
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
 }
